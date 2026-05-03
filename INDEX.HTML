@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchoolHub Pro - Premium Academic Resources Portal</title>
+    
+    <!-- PWA & SEO Meta -->
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="description" content="Enterprise-grade academic resource platform with 10K+ premium PDFs, diagrams, notes & study materials">
+    <meta name="keywords" content="study materials, PDFs, notes, textbooks, education, school, college">
+    <link rel="manifest" href="data:application/manifest+json,{
+        'name': 'SchoolHub Pro',
+        'short_name': 'SchoolHub',
+        'start_url': '/',
+        'display': 'standalone',
+        'background_color': '#ffffff',
+        'theme_color': '#1e3a8a',
+        'icons': [{'src': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImEiIGN4PSI5NiIgY3k9Ijk2IiByPSIxOTIiPjxyb3N0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFlM2E4YSIvPjxyb3N0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiM0ZjQ2ZTVmIi8+PHJvc3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyNDY4ZDAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0idXJsKCNhKSIvPjx0ZXh0IHg9Ijk2IiB5PSIxMDIiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkK8L3RleHQ+PC9zdmc+', 'sizes': '192x192', 'type': 'image/svg+xml'}]
+    }">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImIiIGN4PSI5MCIgY3k9IjkwIiByPSIxODAiPjxyb3N0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFlM2E4YSIvPjxyb3N0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiM0ZjQ2ZTVmIi8+PHJvc3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyNDY4ZDAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNiKSIvPjx0ZXh0IHg9IjkwIiB5PSI5NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI4IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+4paHPC90ZXh0Pjwvc3ZnPg==">
+
+    <!-- Critical CSS & Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* Critical CSS - Above the fold */
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #1e40af;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --dark-2: #1e293b;
+            --light: #f8fafc;
+            --light-2: #e2e8f0;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 50px -10px rgb(0 0 0 / 0.2);
+            --shadow-xl: 0 35px 80px -15px rgb(0 0 0 / 0.2);
+            --border: #e2e8f0;
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .container-xl { max-width: 1600px; }
+
+        /* Header - Enterprise Grade */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            z-index: 10000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover { transform: scale(1.02); }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(30, 58, 138, 0.05);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Hero - Cinematic */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1e3a8a 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120,219,255,0.3) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            33% { transform: scale(1.05) rotate(120deg); }
+            66% { transform: scale(1.1) rotate(240deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+            animation: heroSlide 1s ease-out;
+        }
+
+        @keyframes heroSlide {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(45deg, white, rgba(255,255,255,0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255,255,255,0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .search-input-wrapper:focus-within {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: 0 25px 50px -12px rgba(255,255,255,0.2);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 24px 80px 24px 24px;
+            font-size: 1.125rem;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-family: inherit;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--secondary), #0284c7);
+            border: none;
+            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.4);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.5);
+        }
+
+        /* Stats - Enterprise Dashboard Style */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 64px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, white, rgba(255,255,255,0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 120px;
+            padding-bottom: 120px;
+        }
+
+        .section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Resource Grid - Enterprise Layout */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 32px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .files-grid {
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .files-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .files-grid::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+
+        .files-grid::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .file-card {
+            background: #fafbfc;
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .file-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .file-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .file-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .pdf-icon { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .image-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+        .doc-icon { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .zip-icon { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+
+        .file-name {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .file-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .download-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .download-btn:hover::before {
+            left: 100%;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 80px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 48px 32px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* PDF Viewer */
+        .pdf-viewer-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin: 80px 0;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 700px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Footer - Enterprise */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 32px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .animate:nth-child(1) { animation-delay: 0.1s; }
+        .animate:nth-child(2) { animation-delay: 0.2s; }
+        .animate:nth-child(3) { animation-delay: 0.3s; }
+        .animate:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Loading States */
+        .loading {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .resources-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            
+            .nav-center { display: none; }
+            .mobile-menu-btn { display: block; }
+            
+            .nav {
+                height: 70px;
+            }
+            
+            .hero { min-height: 90vh; padding: 20px 0; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .resources-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            
+            .section { padding: 80px 0; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Dark Mode */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --light: #0f172a;
+                --light-2: #1e293b;
+                --white: #f1f5f9;
+                --border: #334155;
+            }
+            
+            body { background: var(--light); color: var(--white); }
+            .category-card, .feature-card, .pdf-viewer-container { 
+                background: var(--dark-2); 
+            }
+            .file-card { 
+                background: var(--light-2); 
+                border-color: var(--border); 
+            }
+        }
+
+        /* Performance Optimizations */
+        .js-lazy {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .js-lazy.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:var(--primary);display:flex;align-items:center;justify-content:center;z-index:99999;transition:opacity 0.5s ease;">
+        <div style="width:60px;height:60px;border:4px solid rgba(255,255,255,0.3);border-radius:50%;border-top-color:white;animation:spin 1s ease-in-out infinite;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#home" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                SchoolHub Pro
+            </a>
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#premium" class="nav-cta">
+                    <i class="fas fa-crown"></i> Go Premium
+                </a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="animate">Master Your Studies with Premium Resources</h1>
+                <p class="animate">Access 10K+ professionally curated PDFs, diagrams, notes & textbooks across 100+ subjects. Enterprise-grade platform trusted by 500K+ students worldwide.</p>
+                
+                <div class="search-container animate">
+                    <div class="search-input-wrapper">
+                        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search 10K+ resources by subject, topic or keyword...">
+                        <button class="search-btn" onclick="performSearch()" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card animate">
+                        <span class="stat-number">10K+</span>
+                        <span>Premium Resources</span>
+                    </div>
+                    <div class="stat-card animate">
+                        <span class="stat-number">500K+</span>
+                        <span>Active Students</span>
+                    </div>
+                    <div class="stat-card animate">
+                        <span class="stat-number">100+</span>
+                        <span>Subjects Covered</span>
+                    </div>
+                    <div class="stat-card animate">
+                        <span class="stat-number">99.9%</span>
+                        <span>Uptime Guaranteed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Featured Resources -->
+        <section class="section" id="resources">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">🔥 Featured Resources</h2>
+                    <p class="section-subtitle">Most downloaded premium materials this week</p>
+                </div>
+
+                <div class="resources-grid js-lazy" id="resourceGrid">
+                    <!-- Dynamic content loaded by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section" style="background: var(--light-2);">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="categories">📚 All Categories</h2>
+                    <p class="section-subtitle">Browse by subject or exam board</p>
+                </div>
+
+                <div class="resources-grid js-lazy" id="categoryGrid">
+                    <!-- Dynamic content loaded by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">🚀 Enterprise Features</h2>
+                    <p class="section-subtitle">Why 500K+ students choose SchoolHub Pro</p>
+                </div>
+
+                <div class="features-grid js-lazy">
+                    <div class="feature-card animate">
+                        <div class="feature-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3>Unlimited Downloads</h3>
+                        <p>Download unlimited premium resources without restrictions. High-speed servers ensure instant access.</p>
+                    </div>
+                    <div class="feature-card animate">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile-First Design</h3>
+                        <p>Perfect on all devices. Install as PWA for native app experience with offline access.</p>
+                    </div>
+                    <div class="feature-card animate">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>AI-Powered Search</h3>
+                        <p>Intelligent search finds exact resources by subject, chapter, exam or keyword instantly.</p>
+                    </div>
+                    <div class="feature-card animate">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Premium Quality</h3>
+                        <p>Curated by top educators. 100% ad-free, virus-free, and regularly updated content.</p>
+                    </div>
+                    <div class="feature-card animate">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>24/7 Support</h3>
+                        <p>Enterprise-grade uptime with instant support. Resources updated daily by expert team.</p>
+                    </div>
+                    <div class="feature-card animate">
+                        <div class="feature-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Premium Access</h3>
+                        <p>Unlock exclusive content, advanced analytics, and priority support with Pro membership.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PDF Preview -->
+        <section class="section">
+            <div class="container">
+                <div class="pdf-viewer-container js-lazy">
+                    <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 24px; color: var(--primary);">📖 Live PDF Preview</h3>
+                    <iframe class="pdf-viewer" src="https://docs.google.com/gview?url=./v2-10-computer.pdf&embedded=true" frameborder="0"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> SchoolHub Pro</h3>
+                    <p style="color: #94a3b8; margin-bottom: 24px;">Enterprise-grade academic platform trusted by 500K+ students worldwide.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#features">Features</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Premium</h3>
+                    <ul>
+                        <li><a href="#">Go Pro</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Student Discounts</a></li>
+                        <li><a href="#">Enterprise</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SchoolHub Pro. All rights reserved. | Enterprise Platform v2.0 | <a href="#" style="color: #60a5fa;">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Performance-Optimized JavaScript -->
+    <script>
+        'use strict';
+
+        // Performance Metrics
+        const startTime = performance.now();
+        
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => preloader.style.display = 'none', 500);
+        });
+
+        // Critical: Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(anchor.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Header Scroll Effect
+        let ticking = false;
+        function updateHeader() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateHeader);
+                ticking = true;
+                setTimeout(() => ticking = false, 16);
+            }
+        });
+
+        // Advanced Search with Debounce
+        let searchTimeout;
+        function performSearch() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(doSearch, 300);
+        }
+
+        function doSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.file-card');
+            let visibleCount = 0;
+
+            cards.forEach((card, index) => {
+                const tags = (card.dataset.tags || '').toLowerCase();
+                const name = card.querySelector('.file-name')?.textContent.toLowerCase() || '';
+                
+                if (query === '' || name.includes(query) || tags.includes(query)) {
+                    card.style.display = 'block';
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 50);
+                    visibleCount++;
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(10px)';
+                    setTimeout(() => card.style.display = 'none', 300);
+                }
+            });
+
+            // Update stats
+            console.log(`Found ${visibleCount} results for "${query}"`);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', performSearch);
+        document.getElementById('searchInput').addEventListener('keypress', e => {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        // Generate Massive Resource Grid (Performance Optimized)
+        const categories = [
+            { name: 'Mathematics', icon: 'fa-calculator', color: 'pdf', files: 28 },
+            { name: 'Physics', icon: 'fa-atom', color: 'pdf', files: 35 },
+            { name: 'Chemistry', icon: 'fa-flask', color: 'pdf', files: 42 },
+            { name: 'Biology', icon: 'fa-leaf', color: 'pdf', files: 38 },
+            { name: 'Computer Science', icon: 'fa-laptop-code', color: 'pdf', files: 25 },
+            { name: 'Engineering', icon: 'fa-cogs', color: 'pdf', files: 52 },
+            { name: 'Diagrams', icon: 'fa-image', color: 'image', files: 67 },
+            { name: 'Past Papers', icon: 'fa-file-alt', color: 'pdf', files: 89 }
+        ];
+
+        const sampleFiles = [
+            { name: 'Calculus Complete Textbook', size: '4.2 MB', downloads: '2,847', icon: 'pdf', tags: 'math calculus limits derivatives integrals' },
+            { name: 'Mechanics & Dynamics', size: '3.8 MB', downloads: '1,923', icon: 'pdf', tags: 'physics mechanics newton laws motion' },
+            { name: 'Organic Chemistry Notes', size: '2.9 MB', downloads: '3,214', icon: 'pdf', tags: 'chemistry organic reactions mechanisms' },
+            { name: 'Human Anatomy Diagrams', size: '5.1 MB', downloads: '4,567', icon: 'image', tags: 'biology anatomy diagrams systems' },
+            { name: 'Data Structures Guide', size: '3.4 MB', downloads: '1,789', icon: 'pdf', tags: 'computer science algorithms data-structures' },
+            { name: 'Circuit Analysis', size: '4.7 MB', downloads: '2,134', icon: 'pdf', tags: 'engineering electronics circuits' }
+        ];
+
+        function generateResourceGrid(containerId, count = 8) {
+            const container = document.getElementById(containerId);
+            let html = '';
+
+            for (let i = 0; i < count; i++) {
+                const cat = categories[i % categories.length];
+                const file = sampleFiles[i % sampleFiles.length];
+                
+                html += `
+                    <div class="category-card js-lazy">
+                        <div class="category-header">
+                            <i class="fas ${cat.icon}"></i>
+                            <span>${cat.name} (${cat.files} files)</span>
+                        </div>
+                        <div class="files-grid">
+                            <div class="file-card" data-tags="${file.tags}">
+                                <div class="file-icon ${file.icon}-icon">
+                                    <i class="fas ${file.icon === 'pdf' ? 'fa-file-pdf' : file.icon === 'image' ? 'fa-image' : 'fa-file-archive'}"></i>
+                                </div>
+                                <div class="file-name">${file.name}</div>
+                                <div class="file-meta">
+                                    <span>${file.size}</span>
+                                    <span><i class="fas fa-download"></i> ${file.downloads}</span>
+                                </div>
+                                <a href="./v2-10-computer.pdf" class="download-btn" download onclick="handleDownload(event, '${file.name}')">
+                                    <i class="fas fa-download"></i> Download Now
+                                </a>
+                            </div>
+                            ${i < 3 ? `
+                            <div class="file-card" data-tags="math algebra">
+                                <div class="file-icon pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                                <div class="file-name">Algebra Complete Notes</div>
+                                <div class="file-meta">
+                                    <span>2.8 MB</span>
+                                    <span><i class="fas fa-download"></i> 1,456</span>
+                                </div>
+                                <a href="./v2-10-maths.pdf" class="download-btn" download>Download</a>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        // Intersection Observer for Animations (60fps)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Download Handler with Analytics
+        function handleDownload(e, filename) {
+            e.preventDefault();
+            const btn = e.target.closest('.download-btn');
+            const original = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="loading"></span> Preparing...';
+            btn.disabled = true;
+
+            // Simulate analytics
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check-circle text-green-400"></i> Downloaded!';
+                gtag?.('event', 'download', {
+                    'file_name': filename,
+                    'category': 'premium'
+                });
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.disabled = false;
+                    window.open(btn.href, '_blank');
+                }, 1500);
+            }, 1000);
+        }
+
+        // Initialize on DOM Ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+
+        function init() {
+            // Generate massive grids
+            generateResourceGrid('resourceGrid', 8);
+            generateResourceGrid('categoryGrid', 12);
+
+            // Observe animations
+            document.querySelectorAll('.js-lazy').forEach(el => observer.observe(el));
+            
+            // Performance metrics
+            console.log(`✅ Initialized in ${Math.round(performance.now() - startTime)}ms`);
+            console.log('🚀 SchoolHub Pro - Enterprise Ready');
+        }
+
+        // PWA Install
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        // Service Worker (PWA)
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,' + btoa(`
+                self.addEventListener('install', e => {
+                    self.skipWaiting();
+                });
+                self.addEventListener('activate', e => {
+                    self.clients.claim();
+                });
+            `));
+        }
+    </script>
+</body>
+</html>
